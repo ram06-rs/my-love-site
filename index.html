@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(135deg, #ffb6d9, #ffcce6, #ff9fc9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #7a1745;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    background: rgba(255,255,255,0.35);
+    padding: 35px 22px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(150, 20, 80, 0.2);
+    z-index: 2;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff4f9a;
+    color: white;
+}
+
+.no {
+    background: white;
+    color: #e23d83;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: float 7s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#locationBox {
+    display: none;
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div style="font-size:50px;">💗</div>
+
+    <h1>For Someone Special</h1>
+
+    <div class="message">
+        Some people come into our lives
+        and make ordinary moments feel special. ❤️
+        <br><br>
+        You are one of those people.
+        <br><br>
+        So I have one little question for you...
+    </div>
+
+    <h2>Will you say YES? 💕</h2>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">YES ❤️</button>
+        <button class="no" onclick="sayNo()">NO 😭</button>
+    </div>
+
+    <div id="locationBox">
+        <h3>📍 Your Location</h3>
+        <p id="locationText">Requesting your location...</p>
+    </div>
+
+</div>
+
+<!--
+IMPORTANT:
+Put your own/permission-cleared MP3 in the repository
+and name it "song.mp3".
+-->
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const music = document.getElementById("music");
+
+/* Start music after the visitor interacts with the page */
+document.body.addEventListener("click", function() {
+    music.play().catch(() => {});
+}, { once: true });
+
+
+/* YES BUTTON */
+function sayYes() {
+    window.location.href = "yes.html";
+}
+
+
+/* NO BUTTON */
+function sayNo() {
+
+    document.getElementById("locationBox").style.display = "block";
+
+    document.getElementById("locationText").innerText =
+        "Please allow location permission in your browser... 📍";
+
+    if (!navigator.geolocation) {
+
+        document.getElementById("locationText").innerText =
+            "Sorry, your browser does not support location.";
+
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            document.getElementById("locationText").innerHTML =
+                "Latitude: " + latitude +
+                "<br>Longitude: " + longitude +
+                "<br><br>📍 Location permission was granted.";
+
+        },
+
+        function(error) {
+
+            document.getElementById("locationText").innerText =
+                "Location permission was not granted. ❤️";
+
+        }
+    );
+}
+
+
+/* CREATE FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["❤️","💕","💗","💖","💘"]
+        [Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (Math.random() * 4 + 5) + "s";
+
+    heart.style.fontSize =
+        (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
